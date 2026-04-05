@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScribbleSpot</title>
+
+    <!-- Icon -->
+    <link rel="icon" href="./Images/Icon.png">
+
+    <!-- Tailwind -->
+    <link href="/src/style.css" rel="stylesheet">
+
+    <!-- FlowBite -->
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Lexend:wght@100..900&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Oxygen:wght@300;400;700&family=Rubik:ital,wght@0,300..900;1,300..900&family=SN+Pro:ital,wght@0,200..900;1,200..900&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+    <style>
+        * {
+            font-family: "SN Pro", sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding: 110px;
+        }
+
+        .card-size {
+            width: 384px;
+            height: 566px;
+        }
+
+        .card-size-pro {
+            width: 384px;
+            height: 635px;
+            margin-left: 4px;
+            margin-right: 4px;
+        }
+
+        .img-height {
+            height: 382px;
+        }
+
+        .img-fea-height {
+            height: 300px;
+
+        }
+    </style>
+
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <nav class="bg-white sticky w-full z-50 top-0 start-0 border-b border-green-700">
+        <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="#" class="flex items-center space-x-3 rtl:space-x-reverse">
+                <i class="fa-solid fa-paper-plane fa-bounce text-green-700 fa-xl"></i>
+                <span
+                    class="self-center text-2xl text-green-700 text-heading font-semibold whitespace-nowrap">ScribbleSpot</span>
+            </a>
+            <div class="inline-flex md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
+                <!-- <button type="button"
+                    class="text-black bg-brand hover:bg-brand-strong box-border border border-transparent focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-3 py-2 focus:outline-none">Sign
+                    In</button> -->
+
+                <!-- Modal toggle -->
+                <button data-modal-target="authentication-modal" data-modal-toggle="authentication-modal"
+                    class="text-white bg-green-700 border border-black border-2 hover:bg-green-800 cursor-pointer focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-xl text-sm px-4 py-2.5 focus:outline-black"
+                    type="button">
+                    Sign In
+                </button>
+
+                <!-- Main modal -->
+                <div id="authentication-modal" tabindex="-1" aria-hidden="true"
+                    class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
+
+                    <div style="background-image: linear-gradient(rgba(0, 0, 0, 0.5),rgba(0, 0, 0, 0.5),rgba(0, 0, 0, 0.5));"
+                        class="fixed inset-0"></div>
+
+                    <div class="relative p-4 w-full max-w-md max-h-full">
+                        <!-- Modal content -->
+                        <div class="relative bg-white border border-2 border-green-500 rounded-xl shadow-sm p-4 md:p-6">
+                            <!-- Modal header -->
+                            <div class="flex items-center justify-between border-b border-default pb-4 md:pb-5">
+                                <h3 class="text-xl font-bold text-heading">
+                                    Sign in to ScribbleSpot
+                                </h3>
+                                <button type="button"
+                                    class="text-body bg-transparent hover:bg-neutral-tertiary cursor-pointer hover:text-heading rounded-base text-sm w-9 h-9 ms-auto inline-flex justify-center items-center"
+                                    data-modal-hide="authentication-modal">
+                                    <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                        width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6" />
+                                    </svg>
+                                    <span class="sr-only">Close modal</span>
+                                </button>
+                            </div>
+                            <!-- Modal body -->
+                            <form action="#" class="pt-4 md:pt-6">
+                                <div class="mb-4">
+                                    <label for="email"
+                                        class="block mb-2.5 text-sm font-bold text-heading">Username</label>
+                                    <input type="email" id="email"
+                                        class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                                        placeholder="Username or Email" required />
+                                </div>
+                                <div>
+                                    <label for="password"
+                                        class="block mb-2.5 text-sm font-bold text-heading">Password</label>
+                                    <input type="password" id="password"
+                                        class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                                        placeholder="Password" required />
+                                </div>
+                                <div class="flex items-start my-6">
+                                    <div class="flex items-center">
+                                        <input id="checkbox-remember" type="checkbox" value=""
+                                            class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                                        <label for="checkbox-remember"
+                                            class="ms-2 text-sm font-medium text-heading">Remember
+                                            me</label>
+                                    </div>
+                                    <a href="#" class="ms-auto text-sm font-medium text-fg-brand hover:underline">Lost
+                                        Password?</a>
+                                </div>
+                                <button type="submit"
+                                    class="text-green-700 bg-black box-border border border-black rounded-xl cursor-pointer hover:bg-green-800 hover:text-white focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none w-full mb-3">Login
+                                    to your account</button>
+                                <div class="text-sm font-medium text-body text-center">Not registered? <a href="#"
+                                        class="text-fg-brand hover:underline">Create account</a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <button data-collapse-toggle="navbar-cta" type="button"
+                    class="inline-flex items-center pt-2 w-9 h-9 justify-center text-sm text-body rounded-base md:hidden hover:bg-neutral-secondary-soft hover:text-heading focus:outline-none focus:ring-2 focus:ring-neutral-tertiary"
+                    aria-controls="navbar-cta" aria-expanded="false">
+                    <span class="sr-only">Open main menu</span>
+                    <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                        fill="none" viewBox="0 0 24 24">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-width="2"
+                            d="M5 7h14M5 12h14M5 17h14" />
+                    </svg>
+                </button>
+            </div>
+            <div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1" id="navbar-cta">
+                <ul
+                    class="font-medium flex flex-col p-4 md:p-0 mt-4 border border-green-800 rounded-xl bg-neutral-secondary-soft md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-neutral-primary">
+                    <li>
+                        <button type="button"
+                            class="text-success bg-neutral-primary hover:bg-green-800 hover:text-white focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-xl text-sm px-4 py-2.5 focus:outline-none">
+                            <a href="#"
+                                class="block py-2 px-3 text-black hover:text-green-700 bg-brand rounded md:bg-transparent md:text-fg-brand md:p-0"
+                                aria-current="page">Home</a></button>
+                    </li>
+                    <li>
+                        <button type="button"
+                            class="text-success bg-neutral-primary hover:bg-green-800 hover:text-white focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-xl text-sm px-4 py-2.5 focus:outline-none">
+                            <a href="#Categories"
+                                class="block py-2 px-3 text-black hover:text-green-700 bg-brand rounded md:bg-transparent md:text-fg-brand md:p-0"
+                                aria-current="page">Categories</a></button>
+                    </li>
+                    <li>
+                        <button type="button"
+                            class="text-success bg-neutral-primary hover:bg-green-800 hover:text-white focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-xl text-sm px-4 py-2.5 focus:outline-none">
+                            <a href="#Products"
+                                class="block py-2 px-3 text-black hover:text-green-700 bg-brand rounded md:bg-transparent md:text-fg-brand md:p-0"
+                                aria-current="page">Products</a></button>
+                    </li>
+                    <li>
+                        <button type="button"
+                            class="text-success bg-neutral-primary hover:bg-green-800 hover:text-white focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-xl text-sm px-4 py-2.5 focus:outline-none">
+                            <a href="#Gallery"
+                                class="block py-2 px-3 text-black hover:text-green-700 bg-brand rounded md:bg-transparent md:text-fg-brand md:p-0"
+                                aria-current="page">Gallery</a></button>
+                    </li>
+                    <li>
+                        <button type="button"
+                            class="text-success bg-neutral-primary hover:bg-green-800 hover:text-white focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-xl text-sm px-4 py-2.5 focus:outline-none">
+                            <a href="#About"
+                                class="block py-2 px-3 text-black hover:text-green-700 bg-brand rounded md:bg-transparent md:text-fg-brand md:p-0"
+                                aria-current="page">About</a></button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Hero -->
+
+    <section id="Home"
+        style="background-image: linear-gradient(rgba(0, 0, 0, 0.5),rgba(0, 0, 0, 0.5)), url('https://mikirei.com/uploads/3ff9d441e62ae52d1800682cbf11d89a850824c1.jpg');background-attachment: fixed;"
+        class="bg-center bg-no-repeat bg-dark bg-blend-multiply">
+        <div class="px-4 mx-auto max-w-screen-xl text-center py-24 lg:py-56">
+            <section class="py-5 px-3 bg-white rounded-xl border border-3 border-green-400">
+                <h1 class="mb-6 text-4xl text-green-700 font-bold tracking-tighter text-black md:text-5xl lg:text-6xl">
+                    ScribbleSpot</h1>
+                <p class="mb-8 text-base font-normal text-black md:text-xl sm:px-16 lg:px-48">All Your Stationery Needs
+                    in
+                    One Place</p>
+                <div class="flex flex-col space-y-4 sm:flex-row sm:justify-center sm:space-y-0 md:space-x-4">
+                    <button type="button"
+                        class="inline-flex items-center justify-center text-black bg-brand rounded-xl border border-2 border-green-700 hover:bg-green-800 hover:text-white hover:bg-brand-strong box-border border border-black focus:ring-4 focus:ring-brand-medium shadow-xs font-medium rounded-base text-base px-5 py-3 focus:outline-none">
+                        <a href="#Categories"
+                            class="block text-green-700 hover:text-white bg-brand rounded md:bg-transparent md:text-fg-brand md:p-0"
+                            aria-current="page"> Getting started</a>
+
+                        <svg class="w-4 h-4 ms-1.5 -me-0.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                            width="24" height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19 12H5m14 0-4 4m4-4-4-4" />
+                        </svg>
+                    </button>
+                    <button type="button" id="#About"
+                        class="text-body bg-neutral-secondary-medium rounded-xl border border-2 border-green-700 hover:bg-green-800 hover:text-white box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-base px-5 py-3 focus:outline-none">
+                        <a href="#About"
+                            class="block text-green-700 hover:text-white bg-brand rounded md:bg-transparent md:text-fg-brand md:p-0"
+                            aria-current="page">Learn More</a>
+                    </button>
+                </div>
+            </section>
+        </div>
+    </section>
+
+
+    <!-- Categories -->
+
+    <section id="Categories">
+
+        <h1 class="text-3xl text-center my-10 ">Categories</h1>
+        <section class="flex flex-wrap justify-center items-center mx-5 my-5 gap-5 p-5">
+            <div class="bg-neutral-primary-soft block max-w-sm border border-green-700 rounded-xl shadow-xs card-size">
+                <a href="#">
+                    <img class="rounded-t-base p-5 img-height"
+                        src="https://tiimg.tistatic.com/fp/1/009/044/hard-cover-ruled-notebook-963.jpg" alt="" />
+                </a>
+                <div class="p-6 text-center">
+                    <span
+                        class="inline-flex items-center bg-brand-softer border border-brand-subtle text-fg-brand-strong text-xs font-medium px-1.5 py-0.5 rounded-sm">
+                        <svg class="w-3 h-3 me-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
+                            height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M18.122 17.645a7.185 7.185 0 0 1-2.656 2.495 7.06 7.06 0 0 1-3.52.853 6.617 6.617 0 0 1-3.306-.718 6.73 6.73 0 0 1-2.54-2.266c-2.672-4.57.287-8.846.887-9.668A4.448 4.448 0 0 0 8.07 6.31 4.49 4.49 0 0 0 7.997 4c1.284.965 6.43 3.258 5.525 10.631 1.496-1.136 2.7-3.046 2.846-6.216 1.43 1.061 3.985 5.462 1.754 9.23Z" />
+                        </svg>
+                        Trending
+                    </span>
+                    <a href="#">
+                        <h5 class="mt-3 mb-6 text-2xl font-semibold tracking-tight text-heading">NoteBooks</h5>
+                    </a>
+
+                    <button type="button"
+                        class="text-success bg-neutral-primary border border-green-700 hover:bg-green-800 hover:text-white focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-xl focus:outline-none">
+                        <a href="#"
+                            class="inline-flex items-center text-black bg-brand box-border border  rounded-xl focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
+                            View more
+                        </a>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-neutral-primary-soft block max-w-sm border border-green-700 rounded-xl shadow-xs card-size">
+                <a href="#">
+                    <img class="rounded-t-base p-5 img-height"
+                        src="https://static5.depositphotos.com/1039682/479/i/450/depositphotos_4794924-stock-photo-ball-pens-objects-white.jpg"
+                        alt="" />
+                </a>
+                <div class="p-6 text-center">
+                    <span
+                        class="inline-flex items-center bg-brand-softer border border-brand-subtle text-fg-brand-strong text-xs font-medium px-1.5 py-0.5 rounded-sm">
+                        <svg class="w-3 h-3 me-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
+                            height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M18.122 17.645a7.185 7.185 0 0 1-2.656 2.495 7.06 7.06 0 0 1-3.52.853 6.617 6.617 0 0 1-3.306-.718 6.73 6.73 0 0 1-2.54-2.266c-2.672-4.57.287-8.846.887-9.668A4.448 4.448 0 0 0 8.07 6.31 4.49 4.49 0 0 0 7.997 4c1.284.965 6.43 3.258 5.525 10.631 1.496-1.136 2.7-3.046 2.846-6.216 1.43 1.061 3.985 5.462 1.754 9.23Z" />
+                        </svg>
+                        Most Selling
+                    </span>
+                    <a href="#">
+                        <h5 class="mt-3 mb-6 text-2xl font-semibold tracking-tight text-heading">Pens & Pencils</h5>
+                    </a>
+
+                    <button type="button"
+                        class="text-success bg-neutral-primary border border-green-700 hover:bg-green-800 hover:text-white focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-xl focus:outline-none">
+                        <a href="#"
+                            class="inline-flex items-center text-black bg-brand box-border border  rounded-xl focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
+                            View more
+                        </a>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-neutral-primary-soft block max-w-sm border border-green-700 rounded-xl shadow-xs card-size">
+                <a href="#">
+                    <img class="rounded-t-base p-5 img-height"
+                        src="https://media.istockphoto.com/id/153499035/photo/back-to-school-painting-supplies.jpg?s=612x612&w=0&k=20&c=H0ncaaHoVZQSBe-MOhOEU7IhGPYC4QzwBrnzwmn-m-M="
+                        alt="" />
+                </a>
+                <div class="p-6 text-center">
+                    <span
+                        class="inline-flex items-center bg-brand-softer border border-brand-subtle text-fg-brand-strong text-xs font-medium px-1.5 py-0.5 rounded-sm">
+                        <svg class="w-3 h-3 me-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
+                            height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M18.122 17.645a7.185 7.185 0 0 1-2.656 2.495 7.06 7.06 0 0 1-3.52.853 6.617 6.617 0 0 1-3.306-.718 6.73 6.73 0 0 1-2.54-2.266c-2.672-4.57.287-8.846.887-9.668A4.448 4.448 0 0 0 8.07 6.31 4.49 4.49 0 0 0 7.997 4c1.284.965 6.43 3.258 5.525 10.631 1.496-1.136 2.7-3.046 2.846-6.216 1.43 1.061 3.985 5.462 1.754 9.23Z" />
+                        </svg>
+                        Offers
+                    </span>
+                    <a href="#">
+                        <h5 class="mt-3 mb-6 text-2xl font-semibold tracking-tight text-heading">Art Supplies</h5>
+                    </a>
+
+                    <button type="button"
+                        class="text-success bg-neutral-primary border border-green-700 hover:bg-green-800 hover:text-white focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-xl focus:outline-none">
+                        <a href="#"
+                            class="inline-flex items-center text-black bg-brand box-border border  rounded-xl focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
+                            View more
+                        </a>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-neutral-primary-soft block max-w-sm border border-green-700 rounded-xl shadow-xs card-size">
+                <a href="#">
+                    <img class="rounded-t-base p-5 img-height"
+                        src="https://png.pngtree.com/thumb_back/fh260/background/20230912/pngtree-business-stationery-and-office-utensils-set-in-a-white-background-848-image_13264349.jpg"
+                        alt="" />
+                </a>
+                <div class="p-6 text-center">
+                    <span
+                        class="inline-flex items-center bg-brand-softer border border-brand-subtle text-fg-brand-strong text-xs font-medium px-1.5 py-0.5 rounded-sm">
+                        <svg class="w-3 h-3 me-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
+                            height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M18.122 17.645a7.185 7.185 0 0 1-2.656 2.495 7.06 7.06 0 0 1-3.52.853 6.617 6.617 0 0 1-3.306-.718 6.73 6.73 0 0 1-2.54-2.266c-2.672-4.57.287-8.846.887-9.668A4.448 4.448 0 0 0 8.07 6.31 4.49 4.49 0 0 0 7.997 4c1.284.965 6.43 3.258 5.525 10.631 1.496-1.136 2.7-3.046 2.846-6.216 1.43 1.061 3.985 5.462 1.754 9.23Z" />
+                        </svg>
+                        Best Quality
+                    </span>
+                    <a href="#">
+                        <h5 class="mt-3 mb-6 text-2xl font-semibold tracking-tight text-heading">Office Supplies</h5>
+                    </a>
+
+                    <button type="button"
+                        class="text-success bg-neutral-primary border border-green-700 hover:bg-green-800 hover:text-white focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-xl focus:outline-none">
+                        <a href="#"
+                            class="inline-flex items-center text-black bg-brand box-border border  rounded-xl focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
+                            View more
+                        </a>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </section>
+
+
+    <!-- Carousel -->
+    <section class="py-4 pt-20">
+        <div id="animation-carousel" class="relative w-full" data-carousel="static">
+            <!-- Carousel wrapper -->
+            <div style="height: 800px;" class="relative overflow-hidden rounded-base stretch">
+                <!-- Item 1 -->
+                <div class="hidden duration-200 ease-linear" data-carousel-item>
+                    <img src="./Images/caro1.png"
+                        class="absolute block -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+                </div>
+                <!-- Item 2 -->
+                <div class="hidden duration-200 ease-linear" data-carousel-item>
+                    <img src="./Images/caro2.png"
+                        class="absolute block -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+                </div>
+                <!-- Item 3 -->
+                <div class="hidden duration-200 ease-linear" data-carousel-item="active">
+                    <img src="./Images/Caro3.png"
+                        class="absolute block  -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+                </div>
+                <!-- Item 4 -->
+                <div class="hidden duration-200 ease-linear" data-carousel-item>
+                    <img src="./Images/Caro4.png"
+                        class="absolute block -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+                </div>
+                <!-- Item 5 -->
+                <div class="hidden duration-200 ease-linear" data-carousel-item>
+                    <img src="./Images/Caro5.png"
+                        class="absolute block -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+                </div>
+            </div>
+            <!-- Slider controls -->
+            <button type="button"
+                class="absolute top-0 start-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none"
+                data-carousel-prev>
+                <span
+                    class="inline-flex items-center justify-center w-10 h-10 rounded-base bg-white/30 dark:bg-gray-800/30 group-hover:bg-white/50 dark:group-hover:bg-gray-800/60 group-focus:ring-4 group-focus:ring-white dark:group-focus:ring-gray-800/70 group-focus:outline-none">
+                    <svg class="w-5 h-5 text-white rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                        width="24" height="24" fill="none" viewBox="0 0 24 24">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="m15 19-7-7 7-7" />
+                    </svg>
+                    <span class="sr-only">Previous</span>
+                </span>
+            </button>
+            <button type="button"
+                class="absolute top-0 end-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none"
+                data-carousel-next>
+                <span
+                    class="inline-flex items-center justify-center w-10 h-10 rounded-base bg-white/30 dark:bg-gray-800/30 group-hover:bg-white/50 dark:group-hover:bg-gray-800/60 group-focus:ring-4 group-focus:ring-white dark:group-focus:ring-gray-800/70 group-focus:outline-none">
+                    <svg class="w-5 h-5 text-white rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                        width="24" height="24" fill="none" viewBox="0 0 24 24">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="m9 5 7 7-7 7" />
+                    </svg>
+                    <span class="sr-only">Next</span>
+                </span>
+            </button>
+        </div>
+    </section>
+
+
+    <!-- Featured Products-->
+
+    <section id="Products">
+        <h1 class="text-3xl text-center my-10">Featured Products</h1>
+        <section class="w-full flex flex-wrap justify-center items-center gap-6">
+
+            <div
+                class="card-size-pro w-full max-w-sm bg-neutral-primary-soft p-6 border border-green-700 border-3 rounded-xl shadow-xs ">
+                <a href="#">
+                    <img class="rounded-base mb-6 img-fea-height"
+                        src="https://m.media-amazon.com/images/I/31C6kKfWbyL._SY300_SX300_QL70_FMwebp_.jpg"
+                        alt="product image" />
+                </a>
+                <div>
+                    <div class="flex items-center space-x-3 mb-6 ">
+                        <div class="flex items-center space-x-1">
+                            <svg class="w-5 h-5 text-fg-yellow" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                width="24" height="24" fill="gold" viewBox="0 0 24 24">
+                                <path
+                                    d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z" />
+                            </svg>
+                            <svg class="w-5 h-5 text-fg-yellow" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                width="24" height="24" fill="gold" viewBox="0 0 24 24">
+                                <path
+                                    d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z" />
+                            </svg>
+                            <svg class="w-5 h-5 text-fg-yellow" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                width="24" height="24" fill="gold" viewBox="0 0 24 24">
+                                <path
+                                    d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z" />
+                            </svg>
+                            <svg class="w-5 h-5 text-fg-yellow" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                width="24" height="24" fill="gold" viewBox="0 0 24 24">
+                                <path
+                                    d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z" />
+                            </svg>
+                            <svg class="w-5 h-5 text-fg-disabled" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z" />
+                            </svg>
+                        </div>
+                        <span
+                            class="bg-brand-softer border border-brand-subtle text-fg-brand-strong text-xs font-medium px-1.5 py-0.5 rounded-sm">4.3
+                            out of 5</span>
+                    </div>
+                    <a href="#">
+                        <h5 class="text-xl text-heading font-semibold tracking-tight">Parker Gift Set | Vector Special
+                            Edition Chrome Trim Roller Ball Pen with Parker Keychain | Ideal for Gifting | Elegant Gift
+                            for Any Occasion</h5>
+                    </a>
+                    <div class="flex items-center justify-between mt-6">
+                        <span class="text-4xl text-green-600 font-extrabold text-heading"> ₹341 </span>
+                        <button type="button" data-modal-toggle="authentication-modal"
+                            class="inline-flex items-center cursor-pointer text-black border border-2 border-green-700 hover:bg-green-800 hover:text-white box-border border border-black focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-xl text-xl px-3 py-2 focus:outline-none">
+                            <svg class="w-4 h-4 me-1.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
+                                height="24" fill="none" viewBox="0 0 24 24">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M5 4h1.5L9 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-8.5-3h9.25L19 7H7.312" />
+                            </svg>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="card-size-pro w-full max-w-sm bg-neutral-primary-soft p-6 border border-green-700 rounded-xl shadow-xs">
+                <a href="#">
+                    <img class="rounded-base mb-6 img-fea-height"
+                        src="https://m.media-amazon.com/images/I/513Wrv+DmoL._SY300_SX300_QL70_FMwebp_.jpg"
+                        alt="product image" />
+                </a>
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+
+                        <div class="flex items-center space-x-1">
+                            <svg class="w-5 h-5 text-fg-yellow" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                width="24" height="24" fill="gold" viewBox="0 0 24 24">
+                                <path
+                                    d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z" />
+                            </svg>
+                            <svg class="w-5 h-5 text-fg-yellow" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                width="24" height="24" fill="gold" viewBox="0 0 24 24">
+                                <path
+                                    d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z" />
+                            </svg>
+                            <svg class="w-5 h-5 text-fg-yellow" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                width="24" height="24" fill="gold" viewBox="0 0 24 24">
+                                <path
+                                    d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z" />
+                            </svg>
+                            <svg class="w-5 h-5 text-fg-yellow" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                width="24" height="24" fill="gold" viewBox="0 0 24 24">
+                                <path
+                                    d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z" />
+                            </svg>
+                            <svg class="w-5 h-5 text-fg-disabled" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                width="24" height="24" fill="gold" viewBox="0 0 24 24">
+                                <path
+                                    d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z" />
+                            </svg>
+                        </div>
+                        <span
+                            class="bg-brand-softer border border-brand-subtle text-fg-brand-strong text-xs font-medium px-1.5 py-0.5 rounded-sm">4.8
+                            out of 5</span>
+                    </div>
+                    <a href="#">
+                        <h5 class="text-xl text-heading font-semibold tracking-tight">Classmate Pulse Single Subject
+                            Spiral Notebook - Pack of 4 | Unruled | 200 Pages | 24.0cm x 18.0cm | Attractive Cover
+                            Designs</h5>
+                    </a>
+                    <div class="flex items-center justify-between mt-6">
+                        <span class="text-4xl text-green-600 font-extrabold text-heading"> ₹291</span>
+                        <button type="button" data-modal-toggle="authentication-modal"
+                            class="inline-flex items-center cursor-pointer text-black border border-2 border-green-700 hover:bg-green-800 hover:text-white box-border border border-black focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-xl text-xl px-3 py-2 focus:outline-none">
+                            <svg class="w-4 h-4 me-1.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
+                                height="24" fill="none" viewBox="0 0 24 24">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M5 4h1.5L9 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-8.5-3h9.25L19 7H7.312" />
+                            </svg>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="card-size-pro w-full max-w-sm bg-neutral-primary-soft p-6 border border-green-700 rounded-xl shadow-xs">
+                <a href="#">
+                    <img class="rounded-base mb-6 img-fea-height"
+                        src="https://m.media-amazon.com/images/I/71Hgre-q6UL._SX522_.jpg" alt="product image" />
+                </a>
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+
+                        <div class="flex items-center space-x-1">
+                            <svg class="w-5 h-5 text-fg-yellow" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                width="24" height="24" fill="gold" viewBox="0 0 24 24">
+                                <path
+                                    d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z" />
+                            </svg>
+                            <svg class="w-5 h-5 text-fg-yellow" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                width="24" height="24" fill="gold" viewBox="0 0 24 24">
+                                <path
+                                    d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z" />
+                            </svg>
+                            <svg class="w-5 h-5 text-fg-yellow" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                width="24" height="24" fill="gold" viewBox="0 0 24 24">
+                                <path
+                                    d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z" />
+                            </svg>
+                            <svg class="w-5 h-5 text-fg-yellow" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                width="24" height="24" fill="gold" viewBox="0 0 24 24">
+                                <path
+                                    d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z" />
+                            </svg>
+                            <svg class="w-5 h-5 text-fg-disabled" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z" />
+                            </svg>
+                        </div>
+                        <span
+                            class="bg-brand-softer border border-brand-subtle text-fg-brand-strong text-xs font-medium px-1.5 py-0.5 rounded-sm">4.4
+                            out of 5</span>
+                    </div>
+                    <a href="#">
+                        <h5 class="text-xl text-heading font-semibold tracking-tight">Wynhard Sketch Drawing Pencil Set
+                            Drawing Sketching Pencil Kit 29 Pcs Shading Pencils Set Drawing Pencil Set for Artists
+                            Pencil Shading Drawing </h5>
+                    </a>
+                    <div class="flex items-center justify-between mt-6">
+                        <span class="text-4xl text-green-600 font-extrabold text-heading"> ₹499 </span>
+                        <button type="button" data-modal-toggle="authentication-modal"
+                            class="inline-flex items-center cursor-pointer text-black border border-2 border-green-700 hover:bg-green-800 hover:text-white box-border border border-black focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-xl text-xl px-3 py-2 focus:outline-none">
+                            <svg class="w-4 h-4 me-1.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
+                                height="24" fill="none" viewBox="0 0 24 24">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M5 4h1.5L9 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-8.5-3h9.25L19 7H7.312" />
+                            </svg>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="card-size-pro w-full max-w-sm bg-neutral-primary-soft p-6 border border-green-700 rounded-xl shadow-xs">
+                <a href="#">
+                    <img class="rounded-base mb-6 img-fea-height"
+                        src="https://m.media-amazon.com/images/I/81nSXqgys1L._SX522_.jpg" alt="product image" />
+                </a>
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+
+                        <div class="flex items-center space-x-1">
+                            <svg class="w-5 h-5 text-fg-yellow" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                width="24" height="24" fill="gold" viewBox="0 0 24 24">
+                                <path
+                                    d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z" />
+                            </svg>
+                            <svg class="w-5 h-5 text-fg-yellow" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                width="24" height="24" fill="gold" viewBox="0 0 24 24">
+                                <path
+                                    d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z" />
+                            </svg>
+                            <svg class="w-5 h-5 text-fg-yellow" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                width="24" height="24" fill="gold" viewBox="0 0 24 24">
+                                <path
+                                    d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z" />
+                            </svg>
+                            <svg class="w-5 h-5 text-fg-yellow" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                width="24" height="24" fill="gold" viewBox="0 0 24 24">
+                                <path
+                                    d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z" />
+                            </svg>
+                            <svg class="w-5 h-5 text-fg-disabled" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                width="24" height="24" fill="gold" viewBox="0 0 24 24">
+                                <path
+                                    d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z" />
+                            </svg>
+                        </div>
+                        <span
+                            class="bg-brand-softer border border-brand-subtle text-fg-brand-strong text-xs font-medium px-1.5 py-0.5 rounded-sm">4.9
+                            out of 5</span>
+                    </div>
+                    <a href="#">
+                        <h5 class="text-xl text-heading font-semibold tracking-tight">ARTIOS Painting Kit for Artists -
+                            53 Pcs Painting Set for Adults and Kids with Professional Paint Brush Set, Paints, Easel,
+                            Mixed Media Papers</h5>
+                    </a>
+                    <div class="flex items-center justify-between mt-6">
+                        <span class="text-4xl text-green-600 font-extrabold text-heading">₹902</span>
+                        <button type="button" data-modal-toggle="authentication-modal"
+                            class="inline-flex items-center cursor-pointer text-black border border-2 border-green-700 hover:bg-green-800 hover:text-white box-border border border-black focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-xl text-xl px-3 py-2 focus:outline-none">
+                            <svg class="w-4 h-4 me-1.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
+                                height="24" fill="none" viewBox="0 0 24 24">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M5 4h1.5L9 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-8.5-3h9.25L19 7H7.312" />
+                            </svg>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+
+    <!-- Product Gallery -->
+
+    <section id="Gallery">
+        <h1 class="text-3xl text-center my-10">Gallery</h1>
+        <section class="flex gap-5 px-5">
+
+            <div id="custom-controls-gallery" class="relative w-full pb-3" data-carousel="slide">
+                <!-- Carousel wrapper -->
+                <div
+                    class="relative h-56 border border-3 border-green-700 rounded-xl overflow-hidden rounded-lg md:h-96">
+                    <!-- Item 1 -->
+                    <div class="hidden duration-700 ease-in-out" data-carousel-item>
+                        <img src="https://m.media-amazon.com/images/I/71NEMsKdpCL._SX522_.jpg"
+                            class="absolute block max-w-full h-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2"
+                            alt="">
+                    </div>
+                    <!-- Item 2 -->
+                    <div class="hidden duration-700 ease-in-out" data-carousel-item="active">
+                        <img src="https://m.media-amazon.com/images/I/61MOvqeSKZL._AC_UL320_.jpg"
+                            class="absolute block max-w-full h-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2"
+                            alt="">
+                    </div>
+                    <!-- Item 3 -->
+                    <div class="hidden duration-700 ease-in-out" data-carousel-item>
+                        <img src="https://m.media-amazon.com/images/I/71p+BY5EyLL._AC_UL320_.jpg"
+                            class="absolute block max-w-full h-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2"
+                            alt="">
+                    </div>
+
+                </div>
+                <div class="flex justify-center items-center pt-4">
+                    <button type="button"
+                        class="flex justify-center items-center me-4 h-full cursor-pointer group focus:outline-none"
+                        data-carousel-prev>
+                        <span class="text-body hover:text-heading group-focus:text-heading">
+                            <svg class="rtl:rotate-180 w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                    stroke-width="2" d="M5 12h14M5 12l4-4m-4 4 4 4" />
+                            </svg>
+                            <span class="sr-only">Previous</span>
+                        </span>
+                    </button>
+                    <button type="button"
+                        class="flex justify-center items-center h-full cursor-pointer group focus:outline-none"
+                        data-carousel-next>
+                        <span class="text-body hover:text-heading group-focus:text-heading">
+                            <svg class="rtl:rotate-180 w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                    stroke-width="2" d="M19 12H5m14 0-4 4m4-4-4-4" />
+                            </svg>
+                            <span class="sr-only">Next</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="custom-controls-gallery" class="relative w-full pb-3" data-carousel="slide">
+                <!-- Carousel wrapper -->
+                <div
+                    class="relative h-56 border border-3 border-green-700 rounded-xl overflow-hidden rounded-lg md:h-96">
+                    <!-- Item 1 -->
+                    <div class="hidden duration-700 ease-in-out" data-carousel-item>
+                        <img src="https://m.media-amazon.com/images/I/61DNYutKanL._AC_UL320_.jpg"
+                            class="absolute block max-w-full h-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2"
+                            alt="">
+                    </div>
+                    <!-- Item 2 -->
+                    <div class="hidden duration-700 ease-in-out" data-carousel-item="active">
+                        <img src="https://m.media-amazon.com/images/I/51L+JyBZTaL._AC_UL320_.jpg"
+                            class="absolute block max-w-full h-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2"
+                            alt="">
+                    </div>
+                    <!-- Item 3 -->
+                    <div class="hidden duration-700 ease-in-out" data-carousel-item>
+                        <img src="https://m.media-amazon.com/images/I/71fh+mwl6JL._AC_UL320_.jpg"
+                            class="absolute block max-w-full h-auto -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2"
+                            alt="">
+                    </div>
+                </div>
+                <div class="flex justify-center items-center pt-4">
+                    <button type="button"
+                        class="flex justify-center items-center me-4 h-full cursor-pointer group focus:outline-none"
+                        data-carousel-prev>
+                        <span class="text-body hover:text-heading group-focus:text-heading">
+                            <svg class="rtl:rotate-180 w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                    stroke-width="2" d="M5 12h14M5 12l4-4m-4 4 4 4" />
+                            </svg>
+                            <span class="sr-only">Previous</span>
+                        </span>
+                    </button>
+                    <button type="button"
+                        class="flex justify-center items-center h-full cursor-pointer group focus:outline-none"
+                        data-carousel-next>
+                        <span class="text-body hover:text-heading group-focus:text-heading">
+                            <svg class="rtl:rotate-180 w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                    stroke-width="2" d="M19 12H5m14 0-4 4m4-4-4-4" />
+                            </svg>
+                            <span class="sr-only">Next</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="pb-10">
+
+            <div class="flex flex-col-3 px-3 py-10 justify-center items-center gap-5">
+                <div class="border border-3 border-green-700 rounded-xl flex justify-center p-3" style="width: 30%;">
+                    <img class=" h-[100%] max-w-full  rounded-base"
+                        src="https://m.media-amazon.com/images/I/61rqtzhJZZL._AC_UL320_.jpg" alt="">
+                </div>
+                <div class="border border-3 border-green-700 rounded-xl flex justify-center p-3" style="width:30%;">
+                    <img class="h-[100%] max-w-full rounded-base"
+                        src="https://m.media-amazon.com/images/I/81iP9z00jML._AC_UL320_.jpg" alt="">
+                </div>
+                <div class="border border-3 border-green-700 rounded-xl flex justify-center p-3" style="width: 30%;">
+                    <img class="h-[100%]  max-w-full rounded-base"
+                        src="https://m.media-amazon.com/images/I/71tSMZXN6ZL._AC_UL320_.jpg" alt="">
+                </div>
+            </div>
+        </section>
+    </section>
+
+
+    <br><br>
+    <center>
+        <hr style="width: 90%;color:gray;">
+    </center>
+    <br><br>
+
+
+    <!-- About Store -->
+
+    <section id="About">
+        <h1 class="text-3xl text-center"><span class="py-1 px-8 bg-green-700 text-white rounded-xl">About Us</span></h1>
+        <section class="bg-neutral-primary">
+            <div class="py-4 px-4 mx-auto max-w-screen-xl lg:py-10">
+                <div
+                    class="bg-neutral-secondary-soft border border-3 border-green-700 rounded-xl p-8 hover:text-white hover:bg-green-800 md:p-12 mb-8">
+                    <span
+                        class="inline-flex items-center bg-brand-softer border border-brand-subtle text-fg-brand-strong text-xs font-medium px-1.5 py-0.5 rounded-sm">
+
+                        Identity
+                    </span>
+                    <h1 class="text-heading tracking-tighter text-3xl md:text-4xl font-bold my-2">ScribbleSpot
+                    </h1>
+                    <p class="md:text-lg font-normal text-body mb-6">At ScribbleSpot, we believe every great idea begins
+                        with a simple stroke of a pen. We are a passionate stationery brand dedicated to bringing
+                        high-quality, creative, and affordable products to students, artists, and professionals alike.
+                        From everyday essentials to artistic tools, we make creativity accessible to everyone.
+
+                        ScribbleSpot is more than just a store — it’s a space where ideas grow, creativity thrives, and
+                        every detail matters. We are committed to continuously evolving our collection to match modern
+                        trends while maintaining the timeless joy of writing and creating.
+                    </p>
+
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div
+                        class="bg-neutral-secondary-soft border border-3 border-green-700 rounded-xl p-8 hover:text-white hover:bg-green-800 p-8 md:p-12">
+                        <span
+                            class="inline-flex items-center bg-brand-softer border border-brand-subtle text-fg-brand-strong text-xs font-medium px-1.5 py-0.5 rounded-sm">
+                            Purpose
+                        </span>
+                        <h2 class="text-heading text-3xl font-semobild my-4">Our Mission</h2>
+                        <p class=" font-normal text-body mb-4">Our mission is to inspire creativity and productivity
+                            through thoughtfully designed stationery. We aim to provide products that not only serve a
+                            purpose but also spark imagination and self-expression. At ScribbleSpot, every page is a new
+                            beginning.</p>
+                    </div>
+                    <div
+                        class="bg-neutral-secondary-soft border border-3 border-green-700 rounded-xl p-8 hover:text-white hover:bg-green-800 p-8 md:p-12">
+                        <span
+                            class="inline-flex items-center bg-brand-softer border border-brand-subtle text-fg-brand-strong text-xs font-medium px-1.5 py-0.5 rounded-sm">
+
+                            Products
+                        </span>
+                        <h2 class="text-heading text-3xl font-semobild my-4">What We Offer</h2>
+                        <p class=" font-normal text-body mb-4">We offer a wide range of stationery products including
+                            notebooks, pens, art supplies, and office essentials. Each product is carefully selected to
+                            ensure quality, durability, and style. Whether you're studying, working, or creating,
+                            ScribbleSpot has everything you need in one place.</p>
+                    </div>
+                    <div
+                        class="bg-neutral-secondary-soft border border-3 border-green-700 rounded-xl p-8 hover:text-white hover:bg-green-800 p-8 md:p-12">
+                        <span
+                            class="inline-flex items-center bg-brand-softer border border-brand-subtle text-fg-brand-strong text-xs font-medium px-1.5 py-0.5 rounded-sm">
+
+                            Value
+                        </span>
+                        <h2 class="text-heading text-3xl font-semobild my-4">Why Choose Us</h2>
+                        <p class=" font-normal text-body mb-4">
+                        <ul class="ps-5">
+                            <li type="disc">Premium quality products</li>
+                            <li type="disc">Affordable pricing</li>
+                            <li type="disc">Trendy and creative designs</li>
+                            <li type="disc">Customer-focused service</li>
+                        </ul>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer class="bg-green-600 rounded-base shadow-xs border border-default">
+        <div class="w-full max-w-screen-xl text-white mx-auto p-4 md:py-8">
+            <div class="sm:flex sm:items-center sm:justify-between">
+                <a href="#Home" class="flex items-center mb-4 sm:mb-0 space-x-3 rtl:space-x-reverse">
+                    <i class="fa-solid fa-paper-plane fa-lg" style="color: rgb(255, 255, 255);"></i>
+                    <span class="text-heading self-center  text-2xl font-semibold whitespace-nowrap">ScribbleSpot</span>
+                </a>
+                <ul class="flex flex-wrap items-center mb-6 text-white text-sm font-medium text-body sm:mb-0">
+                    <li>
+                        <a href="#" class="hover:underline me-4 md:me-6">About</a>
+                    </li>
+                    <li>
+                        <a href="#" class="hover:underline me-4 md:me-6">Privacy Policy</a>
+                    </li>
+                    <li>
+                        <a href="#" class="hover:underline me-4 md:me-6">Licensing</a>
+                    </li>
+                    <li>
+                        <a href="#" class="hover:underline">Contact</a>
+                    </li>
+                </ul>
+            </div>
+            <hr class="my-6 border-default sm:mx-auto lg:my-8" />
+            <span class="block text-sm text-body sm:text-center">© 2026 <a href="https://flowbite.com/"
+                    class="hover:underline">ScribbleSpot™</a>. All Rights Reserved.</span>
+        </div>
+    </footer>
+
+
+</body>
+
+</html>
